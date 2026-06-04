@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './App.css';
+import { categorizeHealth } from './healthAnalyzer';
 
 function App() {
   const [bmi, setBmi] = useState('');
@@ -7,47 +8,6 @@ function App() {
   const [diastolic, setDiastolic] = useState('');
   const [glucose, setGlucose] = useState('');
   const [result, setResult] = useState(null);
-
-  const categorizeHealth = (bmiVal, systolicVal, diastolicVal, glucoseVal) => {
-    const categories = [];
-    let overallStatus = 'HEALTHY';
-
-    // BMI categorization
-    if (bmiVal < 18.5) categories.push('Underweight');
-    else if (bmiVal < 25) categories.push('Healthy Weight');
-    else if (bmiVal < 30) categories.push('Overweight');
-    else categories.push('Obese');
-
-    // Blood Pressure categorization
-    if (systolicVal < 120 && diastolicVal < 80) {
-      categories.push('Normal BP');
-    } else if (systolicVal < 130 && diastolicVal < 80) {
-      categories.push('Elevated BP');
-      if (overallStatus === 'HEALTHY') overallStatus = 'RISK';
-    } else if (systolicVal < 140 || diastolicVal < 90) {
-      categories.push('Stage 1 Hypertension');
-      overallStatus = 'RISK';
-    } else {
-      categories.push('Stage 2 Hypertension');
-      overallStatus = 'CRITICAL';
-    }
-
-    // Glucose categorization
-    if (glucoseVal < 70) {
-      categories.push('Low Blood Sugar');
-      overallStatus = 'CRITICAL';
-    } else if (glucoseVal < 100) {
-      categories.push('Normal Glucose');
-    } else if (glucoseVal < 126) {
-      categories.push('Prediabetes');
-      if (overallStatus === 'HEALTHY') overallStatus = 'RISK';
-    } else {
-      categories.push('Diabetes');
-      overallStatus = 'CRITICAL';
-    }
-
-    return { status: overallStatus, details: categories };
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
